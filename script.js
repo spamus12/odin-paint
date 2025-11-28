@@ -1,6 +1,25 @@
 // script.js
 
 
+// Change color when mouse hovers over
+// With every new interaction, increase its opacity
+function addColor(event) {
+    let t = event.target;
+    t.style.backgroundColor = "black";
+
+    console.log(event.target);
+    console.log(t.style.opacity);
+    
+    if (t.style.opacity === "") t.style.opacity = "0.05";
+
+    else {
+        let opacity = parseFloat(t.style.opacity);
+        opacity += 0.05;
+        t.style.opacity = opacity;
+    }
+}
+
+
 // Make a grid with a specified size
 // Rows and columns will be referenced separately
 function drawGrid(gridSize) {
@@ -21,6 +40,8 @@ function drawGrid(gridSize) {
 
         row.style.outline = "1px solid black";
 
+        row.addEventListener("mouseover", addColor);
+
         grid.appendChild(row);
 
         for (let col = 0; col < gridSize; col++) {
@@ -37,14 +58,13 @@ function drawGrid(gridSize) {
 
             col.style.outline = "1px solid black";
 
+            col.addEventListener("mouseover", addColor);
+
             row.appendChild(col);
 
         }
 
     }
 }
-
-
-// When the mouse hovers over a cell, change its color
 
 drawGrid(16);
