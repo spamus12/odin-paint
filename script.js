@@ -18,7 +18,7 @@ for (let row = 0; row < gridSize; row++) {
     row.style.height = desiredWidth + "px";
     row.style.display = "inline-block";
 
-    row.style.outline = "2px solid black";
+    row.style.outline = "1px solid black";
 
     grid.appendChild(row);
 
@@ -33,7 +33,7 @@ for (let row = 0; row < gridSize; row++) {
 
         col.style.flexBasis = "auto";
 
-        col.style.outline = "2px solid black";
+        col.style.outline = "1px solid black";
 
         row.appendChild(col);
 
