@@ -17,7 +17,7 @@ function drawGrid(gridSize) {
 
         row.style.width = desiredWidth + "px";
         row.style.height = desiredWidth + "px";
-        row.style.display = "inline-block";
+        row.style.display = "flex";
 
         row.style.outline = "1px solid black";
 
@@ -33,7 +33,7 @@ function drawGrid(gridSize) {
             col.style.width = desiredWidth + "px";
             col.style.height = desiredWidth + "px";
 
-            col.style.flexBasis = "auto";
+            col.style.flexShrink = "0";
 
             col.style.outline = "1px solid black";
 
@@ -43,5 +43,8 @@ function drawGrid(gridSize) {
 
     }
 }
+
+
+// When the mouse hovers over a cell, change its color
 
 drawGrid(16);
