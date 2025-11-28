@@ -1,42 +1,47 @@
 // script.js
 
 
-// Make a 16 x 16 grid
+// Make a grid with a specified size
 // Rows and columns will be referenced separately
-let gridSize = 16;
-const fullSize = 800;  // in pixels
-const grid = document.querySelector("#grid");
+function drawGrid(gridSize) {
+    const fullSize = 800;  // in pixels
+    const grid = document.querySelector("#grid");
 
-for (let row = 0; row < gridSize; row++) {
+    for (let row = 0; row < gridSize; row++) {
 
-    // Create the row
-    const row = document.createElement("div");
-    row.classList.add("row");
-    let desiredWidth = fullSize / 16;
+        // Create the row
+        const row = document.createElement("div");
+        row.classList.add("row");
+        row.classList.add("cell");
+        let desiredWidth = fullSize / gridSize;
 
-    row.style.width = desiredWidth + "px";
-    row.style.height = desiredWidth + "px";
-    row.style.display = "inline-block";
+        row.style.width = desiredWidth + "px";
+        row.style.height = desiredWidth + "px";
+        row.style.display = "inline-block";
 
-    row.style.outline = "1px solid black";
+        row.style.outline = "1px solid black";
 
-    grid.appendChild(row);
+        grid.appendChild(row);
 
-    for (let col = 0; col < gridSize; col++) {
+        for (let col = 0; col < gridSize; col++) {
 
-        // Create the column
-        const col = document.createElement("div");
-        col.classList.add("col");
+            // Create the column
+            const col = document.createElement("div");
+            col.classList.add("col");
+            col.classList.add("cell");
 
-        col.style.width = desiredWidth + "px";
-        col.style.height = desiredWidth + "px";
+            col.style.width = desiredWidth + "px";
+            col.style.height = desiredWidth + "px";
 
-        col.style.flexBasis = "auto";
+            col.style.flexBasis = "auto";
 
-        col.style.outline = "1px solid black";
+            col.style.outline = "1px solid black";
 
-        row.appendChild(col);
+            row.appendChild(col);
+
+        }
 
     }
-
 }
+
+drawGrid(16);
