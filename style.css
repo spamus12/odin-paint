@@ -1,0 +1,15 @@
+/* style.css */
+
+
+body {
+    margin: 5px;
+}
+
+#grid {
+    border: 2px solid black;
+}
+
+.row,
+.col {
+    
+}
