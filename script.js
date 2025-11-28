@@ -6,9 +6,6 @@
 function addColor(event) {
     let t = event.target;
     t.style.backgroundColor = "black";
-
-    console.log(event.target);
-    console.log(t.style.opacity);
     
     if (t.style.opacity === "") t.style.opacity = "0.05";
 
@@ -17,6 +14,23 @@ function addColor(event) {
         opacity += 0.05;
         t.style.opacity = opacity;
     }
+}
+
+
+// Prompt the user, clear the grid and draw a new one
+function resizeGrid(event) {
+    let newSize = prompt("Enter a new size. The number will be the length of one side.");
+    if (newSize > 100) {
+        alert("Warning: keep grid size less than 100");
+        return;
+    }
+
+    let cells = document.querySelectorAll(".row");
+    cells.forEach(element => {
+        element.remove();
+    });
+
+    drawGrid(newSize);
 }
 
 
